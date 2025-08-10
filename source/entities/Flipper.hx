@@ -43,8 +43,8 @@ class Flipper extends SelfAssigningFlxNapeSprite {
 	var pivotJoint:PivotJoint;
 
 	var leverArmScale = 2.0;
-	var activateJoint:DistanceJoint;
-	var restingJoint:DistanceJoint;
+	// var activateJoint:DistanceJoint;
+	// var restingJoint:DistanceJoint;
 
 	var flipperStrength:Float = 10;
 
@@ -103,21 +103,21 @@ class Flipper extends SelfAssigningFlxNapeSprite {
 
 		var forceLocalPos = Vec2.get(w - bigRad - smallRad, 0).muleq(leverArmScale);
 		var activeJointWorldPos = body.localPointToWorld(forceLocalPos.copy().rotate(flipAngle));
-		activateJoint = new DistanceJoint(body, BDFlxNapeSpace.space.world, forceLocalPos, activeJointWorldPos, 0, 0);
-		activateJoint.active = false;
-		activateJoint.stiff = false;
-		activateJoint.space = BDFlxNapeSpace.space;
-		activateJoint.damping = 0;
-		activateJoint.maxForce = flipperStrength * fmass;
+		// activateJoint = new DistanceJoint(body, BDFlxNapeSpace.space.world, forceLocalPos, activeJointWorldPos, 0, 0);
+		// activateJoint.active = false;
+		// activateJoint.stiff = false;
+		// activateJoint.space = BDFlxNapeSpace.space;
+		// activateJoint.damping = 0;
+		// activateJoint.maxForce = flipperStrength * fmass;
 
 		// Calculate resting joint position AFTER body rotation is set correctly
 		var restingJointWorldPos = body.localPointToWorld(forceLocalPos.copy().rotate(restAngle));
-		restingJoint = new DistanceJoint(body, BDFlxNapeSpace.space.world, forceLocalPos, restingJointWorldPos, 0, 0);
-		restingJoint.active = false;
-		restingJoint.stiff = false;
-		restingJoint.space = BDFlxNapeSpace.space;
-		restingJoint.damping = 0;
-		restingJoint.maxForce = flipperStrength * fmass;
+		// restingJoint = new DistanceJoint(body, BDFlxNapeSpace.space.world, forceLocalPos, restingJointWorldPos, 0, 0);
+		// restingJoint.active = false;
+		// restingJoint.stiff = false;
+		// restingJoint.space = BDFlxNapeSpace.space;
+		// restingJoint.damping = 0;
+		// restingJoint.maxForce = flipperStrength * fmass;
 
 		// Set rotation after body is added to physics space
 		body.rotation = restAngle;
@@ -135,10 +135,10 @@ class Flipper extends SelfAssigningFlxNapeSprite {
 			pivotJoint.space = Value ? BDFlxNapeSpace.space : null;
 		if (angleJoint != null)
 			angleJoint.space = Value ? BDFlxNapeSpace.space : null;
-		if (activateJoint != null)
-			activateJoint.space = Value ? BDFlxNapeSpace.space : null;
-		if (restingJoint != null)
-			restingJoint.space = Value ? BDFlxNapeSpace.space : null;
+		// if (activateJoint != null)
+		// 	activateJoint.space = Value ? BDFlxNapeSpace.space : null;
+		// if (restingJoint != null)
+		// 	restingJoint.space = Value ? BDFlxNapeSpace.space : null;
 
 		return super.set_physicsEnabled(Value);
 	}
@@ -211,12 +211,13 @@ class Flipper extends SelfAssigningFlxNapeSprite {
 			return;
 		} else {
 			makeDynamic();
-			angleJoint.jointMax = jointMax;
-			angleJoint.jointMin = jointMin;
+			body.angularVel = Math.PI * 8 * (flipDirection == CW ? 1 : -1);
+			// angleJoint.jointMax = jointMax;
+			// angleJoint.jointMin = jointMin;
 		}
 
-		activateJoint.active = true;
-		restingJoint.active = false;
+		// activateJoint.active = true;
+		// restingJoint.active = false;
 	}
 
 	public function rest(delta:Float) {
@@ -238,19 +239,20 @@ class Flipper extends SelfAssigningFlxNapeSprite {
 			return;
 		} else {
 			makeDynamic();
-			angleJoint.jointMax = jointMax;
-			angleJoint.jointMin = jointMin;
+			body.angularVel = Math.PI * 8 * (flipDirection == CCW ? 1 : -1);
+			// angleJoint.jointMax = jointMax;
+			// angleJoint.jointMin = jointMin;
 		}
 
-		activateJoint.active = false;
-		restingJoint.active = true;
+		// activateJoint.active = false;
+		// restingJoint.active = true;
 	}
 
 	function makeStatic() {
 		pivotJoint.active = false;
 		angleJoint.active = false;
-		activateJoint.active = false;
-		restingJoint.active = false;
+		// activateJoint.active = false;
+		// restingJoint.active = false;
 		body.type = BodyType.STATIC;
 		body.setShapeMaterials(flipperMaterial);
 	}
